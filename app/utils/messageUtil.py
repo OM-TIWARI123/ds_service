@@ -1,6 +1,6 @@
 import re
 
-class MessgeUtil:
+class MessageUtil:
     def isBankSms(self,message):
         words_to_search = ['spent','card','bank','credited','debited']
         pattern = r'\b(?:' + '|'.join(words_to_search) + r')\b'

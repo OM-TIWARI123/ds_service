@@ -1,5 +1,5 @@
 from dotenv import load_dotenv
-from langchain_core.prompts import ChatMessagePromptTemplate,MessagesPlaceholder
+from langchain_core.prompts import ChatPromptTemplate,MessagesPlaceholder
 from langchain_core.pydantic_v1 import BaseModel,Field
 from langchain_openai import ChatOpenAI
 from langchain_mistralai import ChatMistralAI
@@ -11,20 +11,15 @@ from Entities.expense import Expense
 class LLMService:
     def __init__(self):
         load_dotenv()
-        self.prompt = ChatMessagePromptTemplate.from_messages(
+   
+        self.prompt = ChatPromptTemplate(
             [
-                {
-                    "system",
-                    "You are an expert extraction algorithm"
-                    "Only extract relevant info from text."
-                    "If you do not know the value of an attribute asked to extract,"
-                    "return null for the attribute's value"
-                },
-                {"human","{text}"}
+                ("system","You are an expert extraction algorithm ,Only extract relevant info from text.If you do not know the value of an attribute asked to extract,return null for the attribute's value"),
+                ("human","{text}")
             ]
         )
         self.apiKey = os.getenv('OPENAI_API_KEY')
-        self.llm = ChatOpenAI(api_key=self.apiKey,model="mistral-large-latest")
+        self.llm = ChatMistralAI(api_key=self.apiKey,model="mistral-large-latest")
         self.runnable = self.prompt | self.llm.with_structured_output(schema=Expense)
         
     def runLLM(self,message):

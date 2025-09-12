@@ -1,5 +1,5 @@
 from utils.messageUtil import MessageUtil
-from .llmService import LLMService
+from llmService import LLMService
 
 class MessageService:
     def __init__(self):
